@@ -1,0 +1,25 @@
+﻿@model IList<Person>
+@{
+    ViewData["Title"] = "People Management";
+}
+
+<h1>People Management</h1>
+
+<a asp-action="Create" class="btn btn-primary">New Person</a>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>First name</th>
+            <th>Last name</th>
+            <th>Email</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var person in Model)
+        {
+            <partial name="PersonRowPartial" model="person" />
+        }
+    </tbody>
+</table>
